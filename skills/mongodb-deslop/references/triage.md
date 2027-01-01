@@ -10,7 +10,7 @@ Use the first column as a search lead. Follow one concrete writer and its next r
 | D4 | Duplicate optional handles hit a plain unique index | Scope uniqueness to eligible strings | Null is intentionally a single reserved slot |
 | D5 | A loop deletes IDs after membership changes | Match current owner and group at write time | Ownership is immutable and independently enforced |
 | D6 | Number(long) rounds a ledger ID | Preserve Long or canonical string | Every representable value is bounded safely |
-| D7 | A missing owner vanishes during serialization | Reject before building the selector | An authorized global report deliberately omits scope |
+| D7 | A missing owner becomes null or vanishes during serialization | Reject before building the selector | An authorized global report deliberately omits scope |
 | D8 | A tombstone unexpectedly blocks reuse | Define live uniqueness and a restore policy | Historical identity must remain reserved |
 | W1 | Two writers replace a stale array | Use atomic deltas or a checked revision | Exclusive whole-document replacement is intended |
 | W2 | updateOne releases only one of several reservations | Scope updateMany and verify replay | A unique key guarantees at most one |

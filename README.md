@@ -16,7 +16,7 @@ Try these requests with the skill selected.
 - Design a reservation model with bounded capacity, retries and cancellation. Include accepted and rejected examples and a rollout plan.
 - Audit our subscription windows. Compare server observer cost, DDP traffic and local filtering.
 
-Start with [workflows and catalog format](skills/mongodb-deslop/references/workflows.md), [rules](skills/mongodb-deslop/references/core.md), [triage](skills/mongodb-deslop/references/triage.md) and [regression probes](skills/mongodb-deslop/references/replay.md). Use the [Meteor pack](skills/mongodb-deslop/references/meteor.md) for DDP and Minimongo.
+Start with [workflows and catalog format](skills/mongodb-deslop/references/workflows.md), [rules](skills/mongodb-deslop/references/core.md), [examples](skills/mongodb-deslop/references/examples.md), [triage](skills/mongodb-deslop/references/triage.md) and [regression probes](skills/mongodb-deslop/references/replay.md). Use the [Meteor pack](skills/mongodb-deslop/references/meteor.md) for DDP and Minimongo.
 
 ## Verify and build
 
