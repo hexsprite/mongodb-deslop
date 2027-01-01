@@ -1,0 +1,3 @@
+interface:
+  display_name: "MongoDB Deslop"
+  short_description: "Audit MongoDB writes, queries and Meteor reactivity"

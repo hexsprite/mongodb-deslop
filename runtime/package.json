@@ -1,0 +1,15 @@
+{
+  "name": "runtime-probe",
+  "private": true,
+  "dependencies": {
+    "@babel/runtime": "^7.29.20",
+    "@swc/helpers": "^0.5.24",
+    "meteor-node-stubs": "^1.2.33"
+  },
+  "meteor": {
+    "mainModule": {
+      "client": "client.js",
+      "server": "server.js"
+    }
+  }
+}

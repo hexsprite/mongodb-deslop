@@ -1,0 +1,14 @@
+{
+  "name": "mongodb-deslop",
+  "owner": {
+    "name": "MongoDB Deslop maintainers"
+  },
+  "plugins": [
+    {
+      "name": "mongodb-deslop",
+      "source": "./",
+      "description": "MongoDB review and design workflows with framework-specific guidance"
+    }
+  ],
+  "description": "Database review skills for MongoDB applications"
+}

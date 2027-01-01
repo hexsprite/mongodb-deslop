@@ -1,0 +1,13 @@
+# Meteor extension pack
+
+Read .meteor/release and .meteor/versions, including mongo and collection wrappers. Check installed package source when behavior varies. Trace a method from stub to server to publication to the client query.
+
+- **T1 Resolve execution context.** Identify shared, client and server branches and startup registration. On Meteor 3 use async collection operations on the server. A synchronous client read is valid. Trace rawCollection calls separately for schema hooks, return types and session options.
+- **T2 Check cardinality at the API boundary.** Meteor updateAsync normally changes one match unless multi is true. removeAsync can remove all matches on the server. Compare with driver updateOne/updateMany and wrapper defaults. Seed two matches and one unrelated document.
+- **T3 Test visibility separately from durability.** One logical operation split over DDP calls exposes intermediate states. One method can still fail between writes. A Mongo transaction does not guarantee simultaneous rendering across observers. Test delayed delivery, stub rollback, reconnect and a failed second write separately.
+- **T4 Trace the subscription union.** Match publication arguments, server scope, fields, sort and bounds to every active subscription and client selector. Overlapping publications can contribute fields to the same local document. Check top-level field merging, stop one subscription and change accounts. A missing local record may be outside the published window. Check ready and empty paths.
+- **T5 Budget the live set.** Count records retained by server observers and waiting queues separately from rows sent over DDP. Measure initial documents and bytes, subscription churn, live updates and client recomputations. Server indexes do not speed local Minimongo scans. Verify a real consumer before narrowing fields or adding a limit that changes completeness.
+- **T6 Verify the observation path.** Check configured and eligible drivers for this version, topology, selector, projection, ordering and limit. Test initial results, edits entering and leaving the window, tied sort keys and resubscription. Confirm fallback empirically before attributing lag to polling or change streams. Preserve query semantics.
+- **T7 Verify registration and clocks.** Follow imports into the deployed bundle, startup role, awaited index setup, migration ownership and worker retries. Compare server time, client time, test clock and Mongo TTL time.
+
+Consult Meteor's [collections](https://docs.meteor.com/api/collections) and [publish and subscribe](https://docs.meteor.com/api/meteor) documentation alongside the pinned release.

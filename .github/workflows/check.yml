@@ -1,0 +1,46 @@
+name: Skill checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mongo: ['7.0.16', '8.0.29']
+    env:
+      MONGOMS_VERSION: ${{ matrix.mongo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        if: matrix.mongo == '8.0.29'
+        with:
+          name: skill-and-docs
+          path: dist/
+  meteor:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            runtime/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix runtime --ignore-scripts
+      - name: Install pinned Meteor tool
+        run: |
+          npx --yes "meteor@$(cut -d@ -f2 runtime/.meteor/release)"
+          echo "$HOME/.meteor" >> "$GITHUB_PATH"
+      - run: npm run test:meteor

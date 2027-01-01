@@ -1,0 +1,8 @@
+{
+  "name": "mongodb-deslop",
+  "version": "0.2.0",
+  "description": "Review MongoDB schemas, concurrent writes, migrations and query behavior.",
+  "author": {
+    "name": "MongoDB Deslop maintainers"
+  }
+}
