@@ -192,10 +192,8 @@ await posts.find({ blogId, $or: [{ at: { $lt: last.at } }, { at: last.at, _id: {
 // Avoid: one query for each order
 for (const order of list) order.user = await users.findOne({ _id: order.userId })
 
-// Use: one query for the page
+// Use: one query for the page, matched up in memory
 const found = await users.find({ _id: { $in: list.map((o) => o.userId) } }).toArray()
-const byId = new Map(found.map((u) => [String(u._id), u]))
-for (const order of list) order.user = byId.get(String(order.userId))
 ```
 
 - **Find:** `await` on a query inside a loop, a resolver or `Promise.all(list.map(...))`.
